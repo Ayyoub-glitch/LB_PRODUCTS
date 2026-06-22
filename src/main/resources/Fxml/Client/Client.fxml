@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.gprod.controllers.Client.ClientController"
+            prefHeight="650.0" prefWidth="950.0"
+            stylesheets="@../../Styles/app.css"
+            style="-fx-background-color: #f4f4f4;">
+
+    <MenuBar AnchorPane.topAnchor="0" AnchorPane.leftAnchor="220" AnchorPane.rightAnchor="0">
+        <menus>
+            <Menu text="Fichier">
+                <items>
+                    <MenuItem text="Accueil Produits" onAction="#showList"/>
+                    <MenuItem text="Quitter" onAction="#quitterApplication"/>
+                </items>
+            </Menu>
+            <Menu text="Navigation">
+                <items>
+                    <MenuItem text="Commandes" onAction="#ouvrirCommandes"/>
+                    <MenuItem text="Statistiques" onAction="#ouvrirStatistiques"/>
+                </items>
+            </Menu>
+            <Menu text="Aide">
+                <items>
+                    <MenuItem text="À propos" onAction="#afficherAPropos"/>
+                </items>
+            </Menu>
+        </menus>
+    </MenuBar>
+
+    <!-- Sidebar -->
+    <VBox styleClass="sidebar" prefWidth="220" prefHeight="650"
+          AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.bottomAnchor="0">
+
+        <VBox alignment="CENTER" spacing="6" style="-fx-padding: 40 0 20 0;">
+            <Label text="A" styleClass="sidebar-logo"/>
+            <Label text="LB PRODUCTS" styleClass="sidebar-title"/>
+        </VBox>
+
+        <Separator styleClass="sidebar-separator"/>
+
+        <VBox spacing="6" style="-fx-padding: 20 12 0 12;">
+            <Button text="➕  Ajouter Produit" maxWidth="Infinity" styleClass="nav-button" onAction="#showAddForm"/>
+            <Button text="📋  Liste Produits" maxWidth="Infinity" styleClass="nav-button" onAction="#showList"/>
+            <Button text="🛒  Commandes" maxWidth="Infinity" styleClass="nav-button" onAction="#ouvrirCommandes"/>
+            <Button text="📊  Statistiques" maxWidth="Infinity" styleClass="nav-button" onAction="#ouvrirStatistiques"/>
+        </VBox>
+    </VBox>
+
+    <!-- Contenu principal -->
+    <VBox AnchorPane.topAnchor="30" AnchorPane.leftAnchor="220"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0"
+          style="-fx-padding: 28 36 28 36;" spacing="18">
+
+        <Label fx:id="pageTitle" text="Ajouter un Produit" styleClass="page-title"/>
+        <Separator/>
+
+        <!-- Formulaire -->
+        <VBox fx:id="formPane" spacing="14" visible="true">
+
+            <HBox spacing="20">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Nom du produit" styleClass="field-label"/>
+                    <TextField fx:id="nomField" promptText="Ex: Tomate, Sucre...">
+                        <tooltip><Tooltip text="Entrez le nom commercial du produit"/></tooltip>
+                    </TextField>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Catégorie" styleClass="field-label"/>
+                    <ComboBox fx:id="categorieBox" promptText="Choisir..." maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="20">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Prix (MAD)" styleClass="field-label"/>
+                    <TextField fx:id="prixField" promptText="Ex: 25.50"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Quantité (stock)" styleClass="field-label"/>
+                    <Spinner fx:id="quantiteSpinner" editable="true" maxWidth="Infinity">
+                        <tooltip><Tooltip text="Quantité disponible en stock"/></tooltip>
+                    </Spinner>
+                </VBox>
+            </HBox>
+
+            <CheckBox fx:id="disponibleCheck" text="Produit disponible à la vente" selected="true"/>
+
+            <VBox spacing="5">
+                <Label text="Description" styleClass="field-label"/>
+                <TextArea fx:id="descriptionField" promptText="Description du produit..." prefRowCount="3"/>
+            </VBox>
+
+            <HBox spacing="10">
+                <Button fx:id="enregistrerBtn" text="✔  Enregistrer" styleClass="btn-primary" onAction="#enregistrerProduit"/>
+                <Button text="✖  Annuler" styleClass="btn-secondary" onAction="#annuler"/>
+            </HBox>
+
+            <Label fx:id="messageLabel" text=""/>
+        </VBox>
+
+        <!-- Liste des produits -->
+        <VBox fx:id="listPane" spacing="12" visible="false" VBox.vgrow="ALWAYS">
+
+            <TextField fx:id="rechercheField" promptText="🔍 Rechercher un produit..." onKeyReleased="#rechercherProduit"/>
+
+            <TableView fx:id="produitsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colNom"         text="Nom"         prefWidth="150"/>
+                    <TableColumn fx:id="colCategorie"   text="Catégorie"   prefWidth="120"/>
+                    <TableColumn fx:id="colPrix"        text="Prix (MAD)"  prefWidth="90"/>
+                    <TableColumn fx:id="colQuantite"    text="Stock"       prefWidth="70"/>
+                    <TableColumn fx:id="colDisponible"  text="Disponible"  prefWidth="80"/>
+                    <TableColumn fx:id="colDescription" text="Description" prefWidth="200"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="10">
+                <Button text="✏  Modifier sélection" styleClass="btn-warning" onAction="#chargerPourModification"/>
+                <Button text="🗑  Supprimer sélection" styleClass="btn-danger" onAction="#supprimerProduit"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+
+</AnchorPane>

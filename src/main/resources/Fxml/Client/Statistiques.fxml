@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.gprod.controllers.Client.StatistiquesController"
+            prefHeight="650.0" prefWidth="950.0"
+            style="-fx-background-color: #f4f4f4;">
+<MenuBar AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+    <menus>
+        <Menu text="← Retour">
+            <items>
+                <MenuItem text="Accueil Produits" onAction="#retourAccueil"/>
+            </items>
+        </Menu>
+        <Menu text="Navigation">
+            <items>
+                <MenuItem text="Commandes" onAction="#ouvrirCommandes"/>
+            </items>
+        </Menu>
+    </menus>
+</MenuBar>
+
+    <VBox AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0"
+          style="-fx-padding: 30 40 30 40;" spacing="20">
+
+        <Label text="Tableau de bord / Statistiques"
+               style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #1a3d1a;"/>
+        <Separator/>
+
+        <HBox spacing="30">
+            <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8;" spacing="5">
+                <Label text="Total Produits" style="-fx-text-fill: #888;"/>
+                <Label fx:id="totalProduitsLabel" text="0" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #1a3d1a;"/>
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8;" spacing="5">
+                <Label text="Stock total (unités)" style="-fx-text-fill: #888;"/>
+                <Label fx:id="stockTotalLabel" text="0" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #1a3d1a;"/>
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8;" spacing="5">
+                <Label text="Total Commandes" style="-fx-text-fill: #888;"/>
+                <Label fx:id="totalCommandesLabel" text="0" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #1a3d1a;"/>
+            </VBox>
+            <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 8;" spacing="5">
+                <Label text="Chiffre d'affaires (Payées)" style="-fx-text-fill: #888;"/>
+                <Label fx:id="caLabel" text="0 MAD" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: #1a3d1a;"/>
+            </VBox>
+        </HBox>
+
+        <Separator/>
+
+        <Label text="Répartition des produits par catégorie" style="-fx-font-weight: bold; -fx-text-fill: #1a3d1a;"/>
+        <VBox fx:id="repartitionBox" spacing="10" style="-fx-padding: 10 0 0 0;"/>
+
+        <Separator/>
+
+        <TitledPane text="Filtrer les produits" expanded="false">
+            <VBox spacing="15" style="-fx-padding: 15;">
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Catégorie :"/>
+                    <ComboBox fx:id="filtreCategorieBox" promptText="Toutes"/>
+                    <Button text="Filtrer" onAction="#filtrerParCategorie"
+                            style="-fx-background-color: #2d5a2d; -fx-text-fill: white; -fx-padding: 6 15; -fx-background-radius: 6;"/>
+                </HBox>
+                <HBox spacing="15" alignment="CENTER_LEFT">
+                    <Label text="Prix maximum :"/>
+                    <Slider fx:id="prixSlider" min="0" max="500" value="500" prefWidth="250"
+                            showTickLabels="true" showTickMarks="true" majorTickUnit="100"/>
+                    <Label fx:id="prixSliderLabel" text="500 MAD"/>
+                </HBox>
+            </VBox>
+        </TitledPane>
+
+        <HBox spacing="10">
+            <Button text="📁 Exporter Produits en CSV" onAction="#exporterProduitsCSV"
+                    style="-fx-background-color: #1a3d1a; -fx-text-fill: white; -fx-padding: 10 20; -fx-background-radius: 6; -fx-cursor: hand;"/>
+            <Button text="📁 Exporter Commandes en CSV" onAction="#exporterCommandesCSV"
+                    style="-fx-background-color: #1a3d1a; -fx-text-fill: white; -fx-padding: 10 20; -fx-background-radius: 6; -fx-cursor: hand;"/>
+        </HBox>
+
+        <ProgressBar fx:id="exportProgress" visible="false" prefWidth="Infinity"/>
+
+    </VBox>
+
+</AnchorPane>

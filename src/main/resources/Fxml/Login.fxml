@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="login_logo_containner" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.gprod.controllers.LoginController">
+   <children>
+      <VBox prefHeight="400.0" prefWidth="201.0" styleClass="login_logo_container" stylesheets="@../Styles/login.css">
+         <children>
+            <FontAwesomeIconView glyphName="FONT" size="40" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" text="LB PRODUCTS" />
+         </children></VBox>
+      <VBox layoutX="261.0" layoutY="14.0" prefHeight="350.0" prefWidth="350.0" styleClass="login_form_container" stylesheets="@../Styles/login.css" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+         <children>
+            <Label id="choice-prompt-text" stylesheets="@../Styles/login.css" text="Choose your Account Type:" />
+            <ChoiceBox fx:id="acc_selector" prefWidth="150.0" styleClass="account_selector" stylesheets="@../Styles/login.css" />
+            <Label fx:id="payee_address_lbl" text="Payee Address:" />
+            <TextField fx:id="payee_address_fid" styleClass="input_field" />
+            <Label text="Password:" />
+            <TextField fx:id="password_fid" styleClass="input_field" />
+            <Button fx:id="login_btn" mnemonicParsing="false" text="Login" onAction="#handleLogin"/>
+            <Label fx:id="error_lbl" styleClass="error_lbl" text="Error" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

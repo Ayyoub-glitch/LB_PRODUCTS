@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.gprod.controllers.Client.CommandeController"
+            prefHeight="650.0" prefWidth="950.0"
+            style="-fx-background-color: #f4f4f4;">
+    <MenuBar AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+    <menus>
+        <Menu text="← Retour">
+            <items>
+                <MenuItem text="Accueil Produits" onAction="#retourAccueil"/>
+            </items>
+        </Menu>
+        <Menu text="Navigation">
+            <items>
+                <MenuItem text="Statistiques" onAction="#ouvrirStatistiques"/>
+            </items>
+        </Menu>
+    </menus>
+</MenuBar>
+
+    <VBox AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0"
+          style="-fx-padding: 30 40 30 40;" spacing="20">
+
+        <Label text="Gestion des Commandes"
+               style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #1a3d1a;"/>
+        <Separator/>
+
+        <!-- Formulaire création commande -->
+        <VBox fx:id="formPane" spacing="15">
+
+            <HBox spacing="20">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Nom du client" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="clientNomField" promptText="Ex: Ahmed Bennani"
+                               style="-fx-background-radius: 6; -fx-border-color: #ccc; -fx-padding: 8;"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Adresse" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="clientAdresseField" promptText="Ex: Oujda, Maroc"
+                               style="-fx-background-radius: 6; -fx-border-color: #ccc; -fx-padding: 8;"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="20">
+                <VBox spacing="5">
+                    <Label text="Date de commande" style="-fx-font-weight: bold;"/>
+                    <DatePicker fx:id="dateCommandePicker"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Statut" style="-fx-font-weight: bold;"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 5 0 0 0;">
+                        <RadioButton fx:id="radioEnAttente" text="En attente" selected="true"/>
+                        <RadioButton fx:id="radioPayee" text="Payée"/>
+                        <RadioButton fx:id="radioAnnulee" text="Annulée"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <Separator/>
+            <Label text="Ajouter des produits à la commande" style="-fx-font-weight: bold; -fx-text-fill: #1a3d1a;"/>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <ComboBox fx:id="produitBox" promptText="Choisir un produit" prefWidth="250"/>
+                <Label text="Quantité :"/>
+                <Spinner fx:id="quantiteSpinner" editable="true" prefWidth="100"/>
+                <Button text="➕ Ajouter au panier" onAction="#ajouterLigne"
+                        style="-fx-background-color: #2d5a2d; -fx-text-fill: white; -fx-padding: 8 15; -fx-background-radius: 6; -fx-cursor: hand;"/>
+            </HBox>
+
+            <Label text="Panier de la commande :" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="panierListView" prefHeight="150"/>
+
+            <Label fx:id="totalLabel" text="Total : 0.00 MAD"
+                   style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1a3d1a;"/>
+
+            <HBox spacing="10">
+                <Button text="✔ Valider la commande" onAction="#validerCommande"
+                        style="-fx-background-color: #1a3d1a; -fx-text-fill: white; -fx-padding: 10 25; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                <Button text="✖ Annuler" onAction="#annulerFormulaire"
+                        style="-fx-background-color: #cccccc; -fx-text-fill: #333; -fx-padding: 10 25; -fx-background-radius: 6; -fx-cursor: hand;"/>
+            </HBox>
+        </VBox>
+
+        <Separator/>
+
+        <!-- Liste des commandes existantes -->
+        <Label text="Commandes enregistrées" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1a3d1a;"/>
+
+        <TableView fx:id="commandesTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colClient" text="Client" prefWidth="150"/>
+                <TableColumn fx:id="colAdresse" text="Adresse" prefWidth="150"/>
+                <TableColumn fx:id="colDate" text="Date" prefWidth="100"/>
+                <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
+                <TableColumn fx:id="colTotal" text="Total (MAD)" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <Button text="🗑 Supprimer commande sélectionnée" onAction="#supprimerCommande"
+                style="-fx-background-color: #c0392b; -fx-text-fill: white; -fx-padding: 8 20; -fx-background-radius: 6; -fx-cursor: hand;"/>
+
+    </VBox>
+
+</AnchorPane>
